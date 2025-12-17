@@ -1,0 +1,135 @@
+version: 1.0
+title: House Prices ML Ops Configuration Schema
+description: Validation schema for the House Prices Prediction project configuration.
+type: object
+properties:
+  data:
+    type: object
+    description: Data handling and feature configuration
+    properties:
+      train_path:
+        type: string
+        description: Path to the training dataset
+        default: "./data/train.csv"
+      test_path:
+        type: string
+        description: Path to the test/validation dataset
+        default: "./data/test.csv"
+      target:
+        type: string
+        description: Target variable name
+        default: "SalePrice"
+      features:
+        type: array
+        description: List of feature column names to use
+        items:
+          type: string
+        default:
+          - "OverallQual"
+          - "GrLivArea"
+          - "TotalBsmtSF"
+          - "1stFlrSF"
+          - "YearBuilt"
+  preprocessing:
+    type: object
+    description: Data preprocessing steps
+    properties:
+      imputer:
+        type: string
+        description: Imputation strategy for missing values
+        default: "SimpleImputer(strategy='mean')"
+      scaler:
+        type: string
+        description: Scaler for numerical features
+        default: "StandardScaler"
+      encoder:
+        type: string
+        description: Categorical encoding strategy
+        default: "OneHotEncoder(handle_unknown='ignore')"
+      feature_selection:
+        type: string
+        description: Feature selection method
+        default: "none"
+  model:
+    type: object
+    description: Model configuration
+    properties:
+      type:
+        type: string
+        description: Model type
+        default: "XGBRegressor"
+        enum:
+          - "RandomForestRegressor"
+          - "XGBRegressor"
+          - "ElasticNet"
+          - "Lasso"
+          - "Ridge"
+      hyperparameters:
+        type: object
+        description: Model hyperparameters (dictionary)
+        additionalProperties: true
+        default: {}
+  training:
+    type: object
+    description: Training settings
+    properties:
+      test_size:
+        type: number
+        description: Hold-out test size ratio
+        default: 0.2
+      random_state:
+        type: integer
+        description: Random seed for reproducibility
+        default: 42
+      n_jobs:
+        type: integer
+        description: Number of parallel jobs
+        default: 4
+      cross_validation:
+        type: object
+        description: Cross-validation configuration
+        properties:
+          folds:
+            type: integer
+            description: Number of CV folds
+            default: 5
+          method:
+            type: string
+            description: CV method
+            default: "KFold"
+        required: []
+  evaluation:
+    type: object
+    description: Evaluation metrics and parallelism
+    properties:
+      metrics:
+        type: array
+        items:
+          type: string
+        description: Metrics to compute during evaluation
+        default:
+          - "rmse"
+          - "mae"
+          - "r2"
+      n_jobs:
+        type: integer
+        description: Number of parallel jobs for evaluation
+        default: 4
+  artifacts:
+    type: object
+    description: Output artifacts paths
+    properties:
+      model_output_path:
+        type: string
+        description: Path to save the trained model
+        default: "Outputs/house-prices-mlops/models"
+      logs_path:
+        type: string
+        description: Path to store logs
+        default: "Outputs/house-prices-mlops/logs"
+required:
+  - data
+  - model
+  - training
+  - evaluation
+  - artifacts

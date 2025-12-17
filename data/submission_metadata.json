@@ -1,0 +1,11 @@
+{
+  "final_model_config": {
+    "model": "LinearRegression",
+    "outlier_k": 3.0
+  },
+  "final_model_tag": "LinearRegression",
+  "inverse_target_transform": "expm1",
+  "target_transform": "log1p",
+  "test_rows_predicted": 1459,
+  "train_rows_used": 1460
+}

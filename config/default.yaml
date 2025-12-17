@@ -1,0 +1,67 @@
+# Base configuration for House Prices MLOps project
+# - Data paths
+# - Target and id
+# - Preprocessing rules
+# - Model defaults
+
+data:
+  root: data
+  raw:
+    train: data/raw/train.csv
+    test: data/raw/test.csv
+  processed:
+    train: data/house_prices/processed/train_processed.csv
+    test: data/house_prices/processed/test_processed.csv
+  target: SalePrice
+  id_column: Id
+
+preprocessing:
+  numeric:
+    imputer:
+      strategy: median
+    scaler:
+      method: standard
+  categorical:
+    imputer:
+      strategy: most_frequent
+    encoder:
+      type: onehot
+      handle_unknown: ignore
+  feature_engineering:
+    log_target: true
+  missing_value_ratio:
+    numeric: 0.2
+    categorical: 0.4
+
+model_defaults:
+  model:
+    type: xgboost
+    params:
+      n_estimators: 1000
+      learning_rate: 0.05
+      max_depth: 4
+      subsample: 0.8
+      colsample_bytree: 0.8
+      objective: reg:squarederror
+      random_state: 42
+      reg_alpha: 0.0
+      reg_lambda: 1.0
+  training:
+    cross_validation_folds: 5
+    shuffle: true
+    random_state: 42
+  evaluation:
+    metric: RMSE
+    enable_bias_correction: false
+
+output:
+  artifacts_dir: artifacts
+  logs_dir: logs
+  models_dir: models
+  experiment_name: house-prices-mlops
+
+environment:
+  python:
+    version: "3.11"
+  hardware:
+    cuda_available: false

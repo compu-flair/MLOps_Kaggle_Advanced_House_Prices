@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "house-prices-mlops"
+version = "0.1.0"
+description = "House Prices Prediction - MLOps project with packaging and tooling configuration for pytest and linters."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [
+  { name = "ML Ops Engineer", email = "ops@example.com" }
+]
+
+dependencies = [
+  "pandas>=1.5.0",
+  "numpy>=1.19.0",
+  "scikit-learn>=1.0.2",
+  "seaborn>=0.11.0",
+  "matplotlib>=3.3.0",
+  "xgboost>=1.6.0",
+  "hydra-core>=1.3.0",
+  "omegaconf>=2.1.0"
+]
+
+[project.urls]
+Homepage = "https://example.com/house-prices-mlops"
+
+[project.scripts]
+"house-prices-mlops" = "house_prices_mlops.cli:main"
+
+[tool.black]
+line-length = 88
+target-version = ["py38", "py39", "py310"]
+
+[tool.isort]
+profile = "black"
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q"
+testpaths = [
+  "tests"
+]
+
+[tool.mypy]
+strict = true
+ignore_missing_imports = true
+python_version = "3.8"
+
+[tool.ruff]
+line-length = 88
+select = ["E","F","W","ANN","BLK"]
+
+[tool.flake8]
+max-line-length = 88
+extend-ignore = ["E203","W503"]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.0",
+  "pytest-cov>=3.0",
+  "flake8>=6.0",
+  "ruff>=0.999",
+  "black>=23.3",
+  "isort>=5.12",
+  "mypy>=0.971"
+]
