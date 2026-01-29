@@ -1,6 +1,7 @@
 # House Prices MLOps
 
 A production-ready MLOps project for the [Kaggle House Prices - Advanced Regression Techniques](https://www.kaggle.com/c/house-prices-advanced-regression-techniques) competition. This repository demonstrates best practices in machine learning engineering, including reproducible pipelines, configuration management, automated testing, and code quality tooling.
+<img width="1383" height="583" alt="5" src="https://github.com/user-attachments/assets/f5127599-2ebc-4f67-a4c9-dee38ebab840" />
 
 ## 🚀 Features
 
